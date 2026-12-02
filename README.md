@@ -1,72 +1,351 @@
-# QuisIn
+<div align="center">
 
-Game kuis pengetahuan umum untuk Project UAS Pemrograman Berorientasi Objek, Kelompok 9, Jurusan Informatika FMIPA Universitas Syiah Kuala. Aplikasi desktop ini dimainkan satu orang, menggunakan Java Swing, FlatLaf dan font Rubik. Nama, jawaban, dan skor disimpan di memori selama sesi.
+# 🎮 QuisIn
 
-## Memainkan JAR di Windows
+### Satu kuis, sembilan level, taklukkan setiap tantangan!
 
-1. Ekstrak ZIP. Buka folder **QuisIn**, yang berisi `pom.xml`, `mvnw.cmd`, dan folder `dist`.
-2. Buka terminal PowerShell pada folder tersebut. Gunakan `java -version` untuk memeriksa bahwa Java yang dipakai adalah JDK 27 yang sudah terpasang.
-3. Jalankan perintah berikut. JAR distribusi sudah mencakup FlatLaf, seluruh soal, font, dan efek suara sehingga dapat dimainkan offline.
+**Game Kuis Pilihan Ganda dengan Level Kesulitan**
+
+[![Java](https://img.shields.io/badge/Java-17%20target-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![Swing](https://img.shields.io/badge/Java-Swing-9087E5?style=for-the-badge)](https://docs.oracle.com/javase/tutorial/uiswing/)
+[![FlatLaf](https://img.shields.io/badge/UI-FlatLaf-A89AF4?style=for-the-badge)](https://www.formdev.com/flatlaf/)
+[![Maven](https://img.shields.io/badge/Build-Maven%20Wrapper-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)](https://maven.apache.org/wrapper/)
+
+![Platform](https://img.shields.io/badge/Platform-Desktop-454444?style=flat-square)
+![Mode](https://img.shields.io/badge/Mode-Offline%20%7C%20Single%20Player-9087E5?style=flat-square)
+![Black Box](https://img.shields.io/badge/Black%20Box-20%2F20%20berhasil-238636?style=flat-square)
+
+Project UAS Pemrograman Berorientasi Objek | Kelompok 9 | Universitas Syiah Kuala
+
+[🎯 Tentang](#tentang-quisin) · [✨ Fitur](#fitur-utama) · [🚀 Mulai bermain](#cara-menjalankan) · [🧪 Pengujian](#pengujian) · [👥 Tim](#tim-pengembang)
+
+</div>
+
+---
+
+## Tentang QuisIn
+
+**QuisIn** adalah aplikasi kuis pengetahuan umum berbasis desktop yang dikembangkan menggunakan Java Swing dan FlatLaf. Pemain menyelesaikan level secara bertahap, mengumpulkan skor, dan membuka tantangan berikutnya. Antarmuka bernuansa lavender mendukung tema terang maupun gelap.
+
+Aplikasi ini dikembangkan sebagai project UAS Pemrograman Berorientasi Objek untuk mempraktikkan pengelolaan objek, logika permainan, dan antarmuka desktop dalam satu aplikasi edukatif.
+
+<div align="center">
+
+| 🎯 Tingkat kesulitan | 🏆 Level | 📝 Pertanyaan | ⭐ Skor maksimum |
+| :---: | :---: | :---: | :---: |
+| **3** | **9** | **45** | **450** |
+
+</div>
+
+## Fitur utama
+
+| Fitur | Deskripsi |
+| --- | --- |
+| 👤 Identitas pemain | Masukkan nama sebelum memulai permainan. |
+| 🏠 Dashboard | Pantau skor total, navigasi, dan status level. |
+| 🎯 Kuis bertingkat | Easy, Medium, dan Hard dengan tiga level pada masing-masing kesulitan. |
+| 🔒 Pembukaan level | Level berikutnya terbuka setelah level sebelumnya lulus. |
+| ⭐ Skor otomatis | Jawaban benar bernilai 10 poin. |
+| 📊 Progres kuis | Pantau kemajuan dalam menjawab lima soal per level. |
+| 🔁 Coba lagi | Ulangi level yang gagal tanpa kehilangan skor level sebelumnya. |
+| 🏁 Hasil permainan | Lihat skor dan status kelulusan maupun hasil akhir. |
+| 🌗 Light & Dark Mode | Ganti tema antarmuka tanpa mereset progres. |
+| ↩️ Back to Dashboard | Kembali ke dashboard dan lanjutkan kuis dengan progres tersimpan selama sesi. |
+| 🎮 Bermain kembali | Mulai sesi permainan baru. |
+
+> [!NOTE]
+> QuisIn dimainkan secara offline oleh satu pemain. Aplikasi tidak membutuhkan akun atau database, dan tidak menyimpan riwayat permainan secara permanen.
+
+## Aturan permainan
+
+| Kesulitan | Level | Jumlah soal | Skor maksimum |
+| --- | :---: | :---: | ---: |
+| 🟢 Easy | 1–3 | 15 | 150 |
+| 🟡 Medium | 1–3 | 15 | 150 |
+| 🔴 Hard | 1–3 | 15 | 150 |
+| **Total** | **9** | **45** | **450** |
+
+- Setiap level terdiri dari **5 pertanyaan**, dengan empat pilihan dan satu jawaban benar.
+- Minimal **3 jawaban benar** untuk lulus satu level (30 dari 50 poin).
+- Jawaban benar memperoleh **10 poin**, sedangkan jawaban salah memperoleh 0 poin.
+- Skor level hanya masuk ke skor total satu kali setelah pemain lulus.
+- Apabila gagal, skor percobaan tidak ditambahkan. Pemain dapat mengulang level atau mengakhiri permainan.
+
+<details>
+<summary><b>🔓 Lihat urutan pembukaan level</b></summary>
+
+<br>
+
+```mermaid
+flowchart LR
+    E1[Easy 1] --> E2[Easy 2] --> E3[Easy 3]
+    E3 --> M1[Medium 1] --> M2[Medium 2] --> M3[Medium 3]
+    M3 --> H1[Hard 1] --> H2[Hard 2] --> H3[Hard 3]
+    H3 --> F([Hasil akhir])
+    classDef easy fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef medium fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef hard fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef finish fill:#ede9fe,stroke:#9087e5,color:#302b48
+    class E1,E2,E3 easy
+    class M1,M2,M3 medium
+    class H1,H2,H3 hard
+    class F finish
+```
+
+Easy Level 1 terbuka sejak awal. Medium terbuka setelah ketiga level Easy lulus, dan Hard terbuka setelah ketiga level Medium lulus.
+
+</details>
+
+<details>
+<summary><b>🧭 Lihat alur permainan</b></summary>
+
+<br>
+
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[Masukkan nama]
+    B --> C[Dashboard]
+    C --> D[Pilih level terbuka]
+    D --> E[Jawab dan konfirmasi 5 soal]
+    E --> F{Minimal 3 benar?}
+    F -->|Ya| G[Level lulus: tambahkan skor satu kali]
+    F -->|Tidak| H[Level gagal: skor total tetap]
+    G --> I{Seluruh level selesai?}
+    I -->|Tidak| C
+    I -->|Ya| J[Hasil akhir]
+    H -->|Coba lagi| D
+    H -->|Akhiri| J
+    J -->|Bermain kembali| B
+```
+
+Pada halaman kuis, pemain juga dapat kembali ke dashboard dan melanjutkan progres kuis yang belum selesai dalam sesi yang sama.
+
+</details>
+
+## Tampilan aplikasi
+
+| ☀️ Light Mode | 🌙 Dark Mode |
+| --- | --- |
+| Antarmuka terang bernuansa lavender dan putih. | Antarmuka gelap untuk pengalaman bermain yang nyaman. |
+
+<details>
+<summary><b>📸 Jelajahi halaman QuisIn</b></summary>
+
+<br>
+
+| Halaman | Kegunaan |
+| --- | --- |
+| Halaman awal | Memasukkan nama pemain dan memulai sesi. |
+| Dashboard | Memilih tingkat kesulitan dan melihat skor. |
+| Halaman kuis | Menjawab dan mengonfirmasi pilihan jawaban. |
+| Hasil level lulus | Melihat skor dan membuka level berikutnya. |
+| Hasil level gagal | Mengulang level atau mengakhiri permainan. |
+| Hasil akhir | Melihat ringkasan hasil dan bermain kembali. |
+| Dark Mode | Menampilkan aplikasi dengan tema gelap. |
+
+<!-- Setelah screenshot final tersedia di repository, tambahkan gambar menggunakan path relatif yang benar, misalnya ![Dashboard QuisIn](docs/screenshots/dashboard.png). Jangan gunakan contoh path ini sebelum file gambar benar-benar tersedia. -->
+
+</details>
+
+## Teknologi
+
+| Teknologi | Peran |
+| --- | --- |
+| Java (target Java 17) | Bahasa pemrograman dan logika aplikasi. |
+| Java Swing | Toolkit antarmuka desktop. |
+| FlatLaf | Look and Feel modern dengan dukungan tema terang/gelap. |
+| Apache Maven | Pengelolaan dependensi dan build. |
+| Maven Wrapper | Menjalankan Maven tanpa instalasi Maven global. |
+| Visual Studio Code | Editor pengembangan. |
+
+## Cara menjalankan
+
+### Prasyarat
+
+- Java Development Kit. Lingkungan pengembangan dilaporkan menggunakan JDK 27 dengan target kompilasi Java 17.
+- Visual Studio Code (untuk membuka dan mengembangkan source code), dengan Extension Pack for Java.
+- Koneksi internet pada build pertama jika Maven perlu mengunduh dependensi. Permainan tidak membutuhkan internet saat dijalankan.
+
+### 1. Dapatkan project
+
+Klik **Code → Download ZIP** pada repository GitHub, ekstrak ZIP, lalu buka folder yang berisi `pom.xml` menggunakan VS Code. Jika menggunakan Git, salin URL clone dari tombol **Code** pada repository dan jalankan `git clone` dengan URL tersebut.
+
+### 2. Periksa Java
+
+```sh
+java -version
+javac -version
+```
+
+### 3. Build dengan Maven Wrapper
+
+<details open>
+<summary><b>🪟 Windows — PowerShell</b></summary>
+
+<br>
+
+```powershell
+.\mvnw.cmd clean verify
+```
+
+</details>
+
+<details>
+<summary><b>🐧 Linux</b></summary>
+
+<br>
+
+```bash
+chmod +x mvnw
+./mvnw clean verify
+```
+
+</details>
+
+### 4. Jalankan aplikasi
+
+Jika distribusi `dist/QuisIn.jar` sudah disertakan, jalankan dari folder utama project:
+
+**Windows**
 
 ```powershell
 java -jar .\dist\QuisIn.jar
 ```
 
-## Membuka source di Visual Studio Code
+**Linux**
 
-1. Pilih **File > Open Folder** dan buka folder **QuisIn** yang berisi `pom.xml`. Gunakan **Extension Pack for Java** untuk dukungan editor dan Maven.
-2. Jika VS Code meminta runtime, arahkan **Java: Configure Java Runtime** ke lokasi JDK 27 Anda. Pastikan terminal menggunakan JDK yang sama dengan memeriksa hasil `.\mvnw.cmd -version`.
-3. Di terminal PowerShell, bangun aplikasi dari source.
-
-```powershell
-.\mvnw.cmd clean verify
-java -jar .\target\QuisIn.jar
+```bash
+java -jar ./dist/QuisIn.jar
 ```
 
-Anda juga dapat membuka `src/main/java/com/quisin/Main.java` dan memilih **Run** setelah VS Code selesai mengimpor project Maven. Di Linux atau macOS, gunakan `./mvnw clean verify` dan `java -jar target/QuisIn.jar`.
+> [!IMPORTANT]
+> Perintah distribusi tersebut mengacu pada paket QuisIn yang dilaporkan pada tahap pengembangan. Pastikan `dist/QuisIn.jar`, `mvnw`, dan `mvnw.cmd` benar-benar tersedia pada versi repository yang diunduh. Jika JAR belum tersedia, gunakan konfigurasi run/build yang tercantum dalam `pom.xml` atau jalankan class utama melalui VS Code. Kompatibilitas runtime Java 17 perlu diuji secara terpisah.
 
-Wrapper membawa konfigurasi Maven 3.9.11. Build pertama perlu internet untuk distribusi Maven, plugin, dan dependensi yang belum tersimpan. Setelah semuanya tersedia, gunakan `.\mvnw.cmd -o clean verify` untuk build offline. `maven.compiler.release=17` membatasi API standar, sintaks, dan bytecode aplikasi ke Java 17. Build dan pengujian paket ini menggunakan JDK 27.
+<details>
+<summary><b>❓ Bantuan jika aplikasi tidak berjalan</b></summary>
 
-## Cara bermain
+<br>
 
-1. Isi nama sepanjang 1–30 karakter. Tombol **Mulai bermain** membuka dashboard.
-2. Mulai dari Easy Level 1. Mainkan 3 level Easy, lalu 3 Medium, lalu 3 Hard. Masing-masing berisi 5 soal dengan empat pilihan. Setiap kartu menampilkan status level beserta ikonnya.
-3. Pilih jawaban lalu tekan **Konfirmasi**. Jawaban terkunci, umpan balik muncul, dan **Lanjut** membuka soal berikutnya. Di soal kelima tekan **Lihat hasil**.
-4. Setiap jawaban benar bernilai 10 poin. Minimal 3 benar diperlukan untuk lulus. Poin level yang lulus tercatat satu kali. Jika gagal, **Coba lagi** mengacak ulang soal dan pilihan serta memulai percobaan dari nol. Skor level lain tetap tersimpan.
-5. Kelulusan pada level ketiga Easy atau Medium membawa pemain kembali ke dashboard untuk melihat tingkat yang baru terbuka. Lulus Hard Level 3 menampilkan hasil akhir. Skor maksimum adalah 450.
-6. **Keluar** selama kuis menawarkan konfirmasi untuk mengakhiri sesi dan melihat hasil sementara. **Bermain kembali** memulai sesi dengan skor nol. Menutup jendela menghapus sesi.
-7. **Kembali ke dashboard** selama kuis menyimpan posisi soal dan jawaban dalam sesi. Tekan **Lanjutkan** untuk meneruskan. Dari hasil gagal atau ringkasan sesi yang diakhiri, tombol ini membuka dashboard dengan skor kelulusan sebelumnya. Level yang belum lulus dapat dimulai kembali. Setelah semua level selesai, dashboard menyediakan tombol **Lihat hasil akhir**.
-8. **Pengaturan** mengendalikan tema dan suara. Tema juga dapat diganti langsung saat kuis. **Panduan** memuat aturan permainan. Efek suara menggunakan perangkat audio yang tersedia.
+| Kendala | Langkah pemeriksaan |
+| --- | --- |
+| `java` tidak dikenali | Periksa instalasi JDK dan pengaturan PATH. |
+| Maven Wrapper tidak ditemukan | Pastikan terminal berada di folder utama dan file wrapper ikut diekstrak. |
+| Gagal mengunduh dependensi | Periksa koneksi internet untuk proses build pertama. |
+| `Unable to access jarfile` | Periksa lokasi JAR dan nama file distribusi yang sebenarnya. |
+| Antarmuka tidak tampil | Jalankan di lingkungan desktop yang mendukung GUI Java Swing. |
 
-## Struktur project
+</details>
 
-| Lokasi | Tanggung jawab |
-|---|---|
-| `src/main/java/com/quisin/Main.java` | Menyiapkan tema awal dan membuka jendela di Swing Event Dispatch Thread. |
-| `model/` di bawah `com/quisin` | `Pemain`, `Pertanyaan`, `Level`, dan enum `Kesulitan`. |
-| `logic/` | `BankSoal` memuat dan memvalidasi soal. `GameKuis` mengelola percobaan, skor, dan transisi sesi. |
-| `ui/` | `TampilanKuis`, navigasi CardLayout, halaman, ilustrasi dan komponen Swing. |
-| `utils/` | `ThemeManager` mengatur warna/font. `Suara` memutar efek jawaban. |
-| `src/main/resources/` | Soal berformat UTF-8, empat bobot Rubik beserta lisensinya, dua efek suara WAV. |
-| `src/test/java/` | Uji unit dan alur melalui kontrol Swing. |
-| `docs/` | Hasil pengujian, tujuh gambar tampilan aktual, dan lisensi. |
-| `dist/QuisIn.jar` | JAR yang dapat langsung dimainkan. Build ulang menghasilkan `target/QuisIn.jar`. |
+## Arsitektur dan OOP
 
-## Menjelaskan PBO kepada dosen
+QuisIn menggunakan pendekatan pemrograman berorientasi objek dengan pembagian tanggung jawab antara data, logika permainan, dan antarmuka.
 
-| Konsep | Bukti dalam source | Contoh saat demo |
-|---|---|---|
-| Encapsulation | `Pemain.hasilLulus` bersifat private. `catatKelulusan()` memvalidasi jumlah benar, mencatat satu hasil untuk tiap level, dan `hasil()` memberi salinan yang tidak dapat diubah. | Peroleh 40 poin, lalu gagal di level berikutnya. Total tetap 40. |
-| Inheritance | `QuizPanel` dan `ResultPanel` mewarisi `HalamanBase`. `DashboardPanel` mewarisinya melalui `SidebarPanel`. | Tunjukkan perilaku tampil bersama dalam `HalamanBase.tampil()` dan sidebar bersama pada tiga panel. |
-| Polymorphism | `TampilanKuis` mengakses seluruh halaman sebagai `HalamanBase`. Saat `tampil()` memanggil `muatUlang()`, Java menjalankan implementasi milik panel aktif. | Pindah dari dashboard ke kuis, lalu ke hasil. Ketiganya memakai mekanisme navigasi yang sama. |
-| Abstraction | `HalamanBase` mendefinisikan kontrak abstrak `muatUlang()`. `QuizPanel` memanggil `GameKuis.konfirmasiJawaban()` tanpa menghitung skor sendiri. | Telusuri klik **Konfirmasi** dari `QuizPanel` ke logika permainan. |
+| Class inti | Tanggung jawab berdasarkan laporan |
+| --- | --- |
+| `Pemain` | Mengelola identitas dan skor pemain. |
+| `Pertanyaan` | Mengelola pertanyaan, pilihan, dan kunci jawaban. |
+| `GameKuis` | Mengatur logika permainan, skor, kelulusan, dan perpindahan level. |
+| `TampilanKuis` | Mengelola antarmuka, navigasi, dan interaksi pengguna. |
 
-**Alur yang mudah dipresentasikan.** Mulai dari `Main`, buka `TampilanKuis`, lalu telusuri `QuizPanel` → `GameKuis.konfirmasiJawaban()` → `Pertanyaan.periksa()`. Pada soal terakhir, `GameKuis.lanjutSoal()` memanggil `Pemain.catatKelulusan()` jika pemain lulus. Dashboard dan hasil akhir membaca data yang sama.
+<details>
+<summary><b>🧩 Lihat konsep pemrograman berorientasi objek</b></summary>
 
-## Bank soal dan aset
+<br>
 
-`src/main/resources/data/soal.txt` berisi 45 baris soal. Kolom kelima memuat kunci dan tiga kolom berikutnya memuat pengecoh. File ini ditujukan untuk pemeliharaan. Di layar pemain, posisi jawaban diacak, dan pemeriksaan memakai isi jawaban. Sumber pengecekan untuk butir sains meliputi [NASA tentang planet](https://science.nasa.gov/solar-system/planets/), [BIPM tentang satuan dasar SI](https://www.bipm.org/en/measurement-units/si-base-units), dan [Royal Society of Chemistry tentang tungsten](https://periodic-table.rsc.org/element/74/tungsten).
+- **Encapsulation** — pengelolaan data melalui akses yang terkontrol.
+- **Abstraction** — penyederhanaan akses terhadap logika permainan dari antarmuka.
+- **Inheritance** — mekanisme pewarisan class.
+- **Polymorphism** — penggunaan operasi yang sama dengan perilaku sesuai objek.
 
-Arah visual lavender dan kartu membulat mengadaptasi deskripsi referensi [YumQuiz](https://www.behance.net/gallery/247473437/Interactive-Quiz-App-Design). Ilustrasi kartu dan ikon digambar langsung dengan Java2D. Efek audio berupa nada sintetis lokal. [Rubik](https://github.com/google/fonts/tree/main/ofl/rubik) menggunakan SIL Open Font License 1.1. Empat font statis berasal dari font variabel Rubik. [FlatLaf](https://www.formdev.com/flatlaf/) dan [Maven Wrapper](https://maven.apache.org/tools/wrapper/) menggunakan Apache License 2.0. Lisensi disertakan dalam project.
+Contoh pewarisan dan overriding aktual perlu dicocokkan dengan source code sebelum dijadikan klaim implementasi spesifik.
 
-Lihat [catatan pengujian](docs/PENGUJIAN.md) dan [bukti tampilan](docs/tampilan/) untuk hasil yang sudah diperiksa.
+</details>
+
+## Pengujian
+
+Pengujian manual menggunakan metode **Black Box Testing** dengan mengamati keluaran aplikasi dari sudut pandang pengguna.
+
+<div align="center">
+
+![Keberhasilan pengujian](https://img.shields.io/badge/Keberhasilan-100%25-238636?style=for-the-badge)
+
+| Total skenario | Berhasil | Gagal |
+| :---: | :---: | :---: |
+| **20** | **20** | **0** |
+
+</div>
+
+Hasil di atas berdasarkan konfirmasi pengujian manual tim pengembang, bukan hasil eksekusi ulang oleh penyusun README.
+
+<details>
+<summary><b>✅ Lihat semua 20 skenario Black Box</b></summary>
+
+<br>
+
+| No. | Skenario | Status |
+| :---: | --- | :---: |
+| 1 | Validasi nama kosong | ✅ |
+| 2 | Nama pemain valid | ✅ |
+| 3 | Konfirmasi tanpa memilih jawaban | ✅ |
+| 4 | Jawaban benar | ✅ |
+| 5 | Jawaban salah | ✅ |
+| 6 | Konfirmasi jawaban dua kali | ✅ |
+| 7 | Lulus dengan minimal tiga jawaban benar | ✅ |
+| 8 | Gagal dengan kurang dari tiga jawaban benar | ✅ |
+| 9 | Mengulang level | ✅ |
+| 10 | Menyelesaikan seluruh level | ✅ |
+| 11 | Mencegah akses level terkunci | ✅ |
+| 12 | Membuka Medium setelah Easy selesai | ✅ |
+| 13 | Membuka Hard setelah Medium selesai | ✅ |
+| 14 | Mengganti tema tanpa mereset progres | ✅ |
+| 15 | Bermain kembali | ✅ |
+| 16 | Mencapai skor maksimum 450 poin | ✅ |
+| 17 | Skor level lulus ditambahkan satu kali | ✅ |
+| 18 | Mengakhiri permainan lebih awal | ✅ |
+| 19 | Kembali ke dashboard | ✅ |
+| 20 | Melanjutkan kuis dengan progres tersimpan | ✅ |
+
+</details>
+
+## Pengembangan selanjutnya
+
+- [ ] Menambah variasi pertanyaan.
+- [ ] Menambahkan opsi timer.
+- [ ] Mengembangkan leaderboard.
+- [ ] Menambahkan penyimpanan riwayat permainan.
+
+## Tim pengembang
+
+**Kelompok 9 : Project UAS Pemrograman Berorientasi Objek**
+
+| No. | Nama anggota | NIM |
+| :---: | --- | --- |
+| 1 | Muhammad Isyraq Akramin | 250810701100053 |
+| 2 | Tiara Balqis | 250810701100074 |
+| 3 | M. Hafidh Farras | 250810701100098 |
+| 4 | Farras Arthada Siregar | 250810701100111 |
+
+**Dosen pengampu:** Maulyanda, S.Tr.Kom., M.Kom.  
+**Program studi:** Informatika  
+**Fakultas:** Matematika dan Ilmu Pengetahuan Alam  
+**Universitas:** Universitas Syiah Kuala  
+**Tahun:** 2026
+
+## Referensi dan apresiasi
+
+- [Java Swing](https://docs.oracle.com/javase/tutorial/uiswing/)
+- [FlatLaf](https://www.formdev.com/flatlaf/)
+- [Apache Maven](https://maven.apache.org/)
+- [Maven Wrapper](https://maven.apache.org/wrapper/)
+
+---
+
+<div align="center">
+
+**QuisIn · Belajar sambil bermain, satu level pada satu waktu.**
+
+Dikembangkan untuk Project UAS PBO | Universitas Syiah Kuala
+
+[⬆ Kembali ke atas](#-quisin)
+
+</div>
